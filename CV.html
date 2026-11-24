@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Joaquin Paul C. Juanico — CV</title>
+<style>
+  @page { size: A4; margin: 16mm 16mm 14mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: #1a2233;
+    font-size: 10pt;
+    line-height: 1.5;
+  }
+  header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 12pt;
+    border-bottom: 2pt solid #0e4d92;
+    margin-bottom: 16pt;
+  }
+  h1 { font-size: 23pt; letter-spacing: -0.02em; line-height: 1.1; color: #0b1324; }
+  .role { font-size: 11.5pt; color: #0e4d92; font-weight: 600; margin-top: 3pt; }
+  .contact { text-align: right; font-size: 9pt; color: #475569; line-height: 1.6; }
+  .contact a { color: #475569; text-decoration: none; }
+  section { margin-bottom: 15pt; break-inside: avoid; }
+  h2 {
+    font-size: 8.5pt;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #0e4d92;
+    margin-bottom: 7pt;
+  }
+  p { color: #334155; }
+  .row { display: flex; justify-content: space-between; align-items: baseline; }
+  .item { margin-bottom: 7pt; }
+  .item-title { font-weight: 600; color: #0b1324; }
+  .muted { color: #64748b; font-size: 9pt; }
+  .skills { display: grid; grid-template-columns: 1fr 1fr; gap: 8pt 24pt; }
+  .skills h3 { font-size: 9.5pt; color: #0b1324; margin-bottom: 2pt; }
+  ul { list-style: none; }
+  .skills li, .soft li { color: #334155; }
+  .soft { columns: 2; column-gap: 24pt; }
+  .soft li { padding-left: 10pt; position: relative; margin-bottom: 2pt; break-inside: avoid; }
+  .soft li::before { content: ""; position: absolute; left: 0; top: 6.5pt; width: 4pt; height: 4pt; border-radius: 50%; background: #38b6ff; }
+  .stack { font-size: 8.5pt; color: #0e4d92; margin-top: 2pt; }
+  .tag { display: inline-block; font-size: 7.5pt; font-weight: 600; color: #b26a12; border: 0.75pt solid #e3b26b; border-radius: 8pt; padding: 0 5pt; margin-left: 6pt; vertical-align: 1pt; }
+</style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Joaquin Paul C. Juanico</h1>
+      <div class="role">Full-Stack Developer</div>
+    </div>
+    <div class="contact">
+      09178592707<br>
+      <a href="mailto:joaxjuanico026@gmail.com">joaxjuanico026@gmail.com</a><br>
+      <a href="https://github.com/Joaxx1">github.com/Joaxx1</a>
+    </div>
+  </header>
+
+  <section>
+    <h2>Summary</h2>
+    <p>Programming wasn't always my path. It wasn't until a teacher at CIIT sparked a genuine interest in me that I decided to take it seriously and pick it back up. Since then I've been fully committed — teaching myself full-stack development, building real projects, and pushing my skills further every day. My next goal is to dive deep into AI and machine learning, with the ambition of eventually knowing the full landscape of modern software development.</p>
+  </section>
+
+  <section>
+    <h2>Projects</h2>
+    <div class="item">
+      <div class="row"><span class="item-title">Galerie Jose</span><span class="muted">Full Stack · 2026</span></div>
+      <p>Full-stack website for an art gallery — curated collection display, artist pages, and an admin panel backed by Supabase for real-time inventory management.</p>
+      <div class="stack">React · CSS · Node.js · Supabase</div>
+    </div>
+    <div class="item">
+      <div class="row"><span class="item-title">POS System<span class="tag">In Progress</span></span><span class="muted">Full Stack · 2026</span></div>
+      <p>A gallery point-of-sale system with inventory management, sales tracking, and staff PIN authentication.</p>
+      <div class="stack">React · TypeScript · Zustand · React Router · Tailwind CSS v4 · Vite</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Technical Skills</h2>
+    <div class="skills">
+      <div>
+        <h3>Languages &amp; Frameworks</h3>
+        <ul><li>JavaScript / TypeScript</li><li>React, React Native</li><li>Next.js</li><li>Node.js</li><li>Python</li></ul>
+      </div>
+      <div>
+        <h3>Databases &amp; Backend</h3>
+        <ul><li>Supabase</li><li>PostgreSQL</li><li>MongoDB</li><li>Redis</li><li>GraphQL</li></ul>
+      </div>
+      <div>
+        <h3>Styling &amp; UI</h3>
+        <ul><li>Tailwind CSS</li><li>CSS / Framer Motion</li></ul>
+      </div>
+      <div>
+        <h3>Tools &amp; Platforms</h3>
+        <ul><li>Git / GitHub</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Education</h2>
+    <div class="item">
+      <div class="row"><span class="item-title">Senior High School — CIIT College of Arts and Technology</span><span class="muted">2023 – 2025</span></div>
+    </div>
+    <div class="item">
+      <div class="row"><span class="item-title">Junior High School — Marist School</span><span class="muted">2019 – 2022</span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Soft Skills</h2>
+    <ul class="soft">
+      <li>Strong attention to detail and commitment to quality</li>
+      <li>Fast learner with ability to adapt to new technologies quickly</li>
+      <li>Problem-solving mindset with a focus on clean, efficient solutions</li>
+      <li>Ability to work independently and manage projects end-to-end</li>
+      <li>Clear and concise communication</li>
+      <li>Creative thinking applied to UI/UX design decisions</li>
+      <li>Time management and ability to deliver under tight deadlines</li>
+    </ul>
+  </section>
+</body>
+</html>

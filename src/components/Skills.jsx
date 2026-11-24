@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion'
+import SectionHeader from './SectionHeader'
 
 const skills = [
   { name: 'React',       color: '#61DAFB', category: 'Frontend'  },
@@ -78,7 +79,7 @@ function SkillChip({ skill, index }) {
         padding: '2px 7px',
         borderRadius: 50,
         background: categoryColors[skill.category] ?? 'rgba(255,255,255,0.08)',
-        color: 'rgba(255,255,255,0.45)',
+        color: 'rgba(255,255,255,0.62)',
       }}>
         {skill.category}
       </span>
@@ -92,67 +93,16 @@ export default function Skills() {
       id="skills"
       style={{
         position: 'relative',
-        padding: '8rem 1.5rem',
+        padding: '4rem 1.5rem 5rem',
         overflow: 'hidden',
       }}
     >
 
       <div style={{ maxWidth: 1100, margin: '0 auto', position: 'relative', zIndex: 1 }}>
 
-        {/* Label */}
-        <motion.p
-          initial={{ opacity: 0, x: 30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          style={{
-            fontSize: '0.75rem',
-            letterSpacing: '0.2em',
-            textTransform: 'uppercase',
-            color: '#00d4ff',
-            marginBottom: '1rem',
-            fontWeight: 500,
-          }}
-        >
-          Technologies
-        </motion.p>
-
-        {/* Heading */}
-        <div style={{ overflow: 'hidden', marginBottom: '0.75rem' }}>
-          <motion.h2
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 0.08 }}
-            style={{
-              fontFamily: "'Space Grotesk', sans-serif",
-              fontSize: 'clamp(2rem, 4vw, 3rem)',
-              fontWeight: 700,
-              letterSpacing: '-0.02em',
-              lineHeight: 1.1,
-              color: '#ffffff',
-            }}
-          >
-            Languages & Tools
-          </motion.h2>
-        </div>
-
-        {/* Subtext */}
-        <motion.p
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.18 }}
-          style={{
-            fontSize: '1rem',
-            color: '#94a3b8',
-            maxWidth: 480,
-            lineHeight: 1.7,
-            marginBottom: '3rem',
-          }}
-        >
+        <SectionHeader eyebrow="Technologies" title="Languages & Tools" from="right">
           The stack I reach for to build fast, scalable, and maintainable products.
-        </motion.p>
+        </SectionHeader>
 
         {/* Chips */}
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem' }}>

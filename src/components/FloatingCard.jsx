@@ -1,5 +1,8 @@
 import { motion } from 'framer-motion'
 
+export const CARD_WIDTH = 320
+export const CARD_HEIGHT = 200
+
 export default function FloatingCard({ project }) {
   return (
     <motion.div
@@ -9,8 +12,8 @@ export default function FloatingCard({ project }) {
       exit={{ opacity: 0, scale: 0.92 }}
       transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
       style={{
-        width: 320,
-        height: 200,
+        width: CARD_WIDTH,
+        height: CARD_HEIGHT,
         borderRadius: 12,
         pointerEvents: 'none',
         background: project.preview
@@ -29,8 +32,8 @@ export default function FloatingCard({ project }) {
         <>
           <img
             src={project.preview}
-            alt={project.title}
-            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            alt=""
+            style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: 'top', display: 'block' }}
           />
           <div style={{
             position: 'absolute',

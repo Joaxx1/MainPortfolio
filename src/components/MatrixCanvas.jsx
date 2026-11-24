@@ -34,7 +34,7 @@ export default function MatrixCanvas() {
     window.addEventListener('scroll', updateOpacity, { passive: true })
 
     let raf
-    const draw = () => {
+    const step = () => {
       ctx.fillStyle = 'rgba(2, 6, 18, 0.05)'
       ctx.fillRect(0, 0, canvas.width, canvas.height)
       ctx.font = `${fontSize}px 'Courier New', monospace`
@@ -66,15 +66,28 @@ export default function MatrixCanvas() {
           drops[i] = Math.random() * -50
         }
       }
-
-      raf = requestAnimationFrame(draw)
     }
 
-    draw()
+    // With "reduce motion" on, paint a single settled frame of rain instead of animating it.
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const paintStill = () => { for (let i = 0; i < 220; i++) step() }
+    const loop = () => {
+      step()
+      raf = requestAnimationFrame(loop)
+    }
+
+    if (reduceMotion) {
+      paintStill()
+      window.addEventListener('resize', paintStill)
+    } else {
+      loop()
+    }
+
     return () => {
       cancelAnimationFrame(raf)
       window.removeEventListener('resize', resize)
       window.removeEventListener('resize', initDrops)
+      window.removeEventListener('resize', paintStill)
       window.removeEventListener('scroll', updateOpacity)
     }
   }, [])

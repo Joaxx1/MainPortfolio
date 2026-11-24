@@ -66,7 +66,18 @@ export default function Nav() {
           initial={{ y: -80, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-          style={{ position: 'fixed', top: 24, left: '50%', transform: 'translateX(-50%)', zIndex: 50 }}
+          aria-label="Main"
+          style={{
+            position: 'fixed',
+            top: 'clamp(12px, 3vw, 24px)',
+            left: 0,
+            right: 0,
+            display: 'flex',
+            justifyContent: 'center',
+            padding: '0 12px',
+            pointerEvents: 'none',
+            zIndex: 50,
+          }}
         >
           <motion.div
             animate={{
@@ -77,11 +88,12 @@ export default function Nav() {
                 : '0 2px 16px rgba(0,0,0,0.2), 0 0 0 1px rgba(255,255,255,0.06)',
             }}
             transition={{ duration: 0.3 }}
-            style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '6px 8px', borderRadius: 50 }}
+            style={{ display: 'flex', alignItems: 'center', gap: 4, padding: '6px 8px', borderRadius: 50, pointerEvents: 'auto', maxWidth: '100%' }}
           >
             {/* Logo */}
             <Link
               to="/"
+              aria-label="Joaquin Juanico — home"
               style={{
                 fontFamily: "'Space Grotesk', sans-serif",
                 fontWeight: 700,
@@ -105,6 +117,7 @@ export default function Nav() {
                   <Link
                     key={href}
                     to={href}
+                    aria-current={isActive ? 'page' : undefined}
                     style={{ position: 'relative', textDecoration: 'none' }}
                   >
                     {isActive && (
@@ -135,26 +148,24 @@ export default function Nav() {
                 )
               })}
 
-              {/* Anchor sub-links — only visible on home */}
+              {/* Anchor sub-links — only on home, hidden on phones where there's no room */}
               <AnimatePresence>
                 {isHome && (
-                  <>
-                    <motion.div
-                      initial={{ width: 0, opacity: 0 }}
-                      animate={{ width: 1, opacity: 1 }}
-                      exit={{ width: 0, opacity: 0 }}
-                      style={{ height: 16, background: 'rgba(255,255,255,0.1)', margin: '0 4px', flexShrink: 0 }}
-                    />
+                  <motion.div
+                    key="anchors"
+                    className="hidden sm:flex items-center"
+                    initial={{ opacity: 0, x: -8 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: -8 }}
+                    transition={{ duration: 0.2 }}
+                  >
+                    <div style={{ width: 1, height: 16, background: 'rgba(255,255,255,0.1)', margin: '0 4px', flexShrink: 0 }} />
                     {homeAnchors.map(({ label, href }) => {
                       const isActive = activeAnchor === href
                       return (
-                        <motion.a
+                        <a
                           key={href}
                           href={href}
-                          initial={{ opacity: 0, x: -8 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          exit={{ opacity: 0, x: -8 }}
-                          transition={{ duration: 0.2 }}
                           onClick={() => setActiveAnchor(href)}
                           style={{ position: 'relative', textDecoration: 'none' }}
                         >
@@ -182,10 +193,10 @@ export default function Nav() {
                           }}>
                             {label}
                           </span>
-                        </motion.a>
+                        </a>
                       )
                     })}
-                  </>
+                  </motion.div>
                 )}
               </AnimatePresence>
             </LayoutGroup>

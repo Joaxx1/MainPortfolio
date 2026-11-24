@@ -1,19 +1,21 @@
 import { useRef } from 'react'
-import { motion, useMotionValue, useSpring, useTransform } from 'framer-motion'
+import { motion, useMotionValue, useSpring, useTransform, useReducedMotion } from 'framer-motion'
+import SectionHeader from './SectionHeader'
+import { MonitorIcon, ServerIcon, LayersIcon } from './Icons'
 
 const cards = [
   {
-    icon: '⬡',
+    Icon: MonitorIcon,
     title: 'Frontend',
     description: 'Crafting fast, responsive interfaces with React, Tailwind, and fluid animations that feel native.',
   },
   {
-    icon: '◈',
+    Icon: ServerIcon,
     title: 'Backend',
     description: 'Building reliable APIs and services with Node.js, Python, and modern database solutions.',
   },
   {
-    icon: '◎',
+    Icon: LayersIcon,
     title: 'Full Stack',
     description: 'Shipping complete products end-to-end — from database schema to deployment and everything between.',
   },
@@ -21,6 +23,7 @@ const cards = [
 
 function TiltCard({ card, index }) {
   const ref = useRef(null)
+  const reduceMotion = useReducedMotion()
 
   const rawX = useMotionValue(0)
   const rawY = useMotionValue(0)
@@ -29,6 +32,7 @@ function TiltCard({ card, index }) {
   const rotateX = useSpring(useTransform(rawY, [-0.5, 0.5], [8, -8]), { stiffness: 300, damping: 30 })
 
   const handleMouseMove = (e) => {
+    if (reduceMotion) return
     const rect = ref.current?.getBoundingClientRect()
     if (!rect) return
     rawX.set((e.clientX - rect.left) / rect.width - 0.5)
@@ -39,6 +43,8 @@ function TiltCard({ card, index }) {
     rawX.set(0)
     rawY.set(0)
   }
+
+  const { Icon } = card
 
   return (
     <motion.div
@@ -59,7 +65,6 @@ function TiltCard({ card, index }) {
         border: '1px solid rgba(56,182,255,0.12)',
         borderRadius: 20,
         padding: '2rem',
-        cursor: 'default',
         backdropFilter: 'blur(12px)',
       }}
       whileHover={{
@@ -76,11 +81,10 @@ function TiltCard({ card, index }) {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        fontSize: 22,
         marginBottom: '1.25rem',
         color: '#38b6ff',
       }}>
-        {card.icon}
+        <Icon size={22} />
       </div>
       <h3 style={{
         fontFamily: "'Space Grotesk', sans-serif",
@@ -104,73 +108,20 @@ export default function About() {
       id="about"
       style={{
         position: 'relative',
-        padding: '8rem 1.5rem',
+        padding: '5rem 1.5rem 4rem',
         overflow: 'hidden',
       }}
     >
-
-
       <div style={{ maxWidth: 1100, margin: '0 auto', position: 'relative', zIndex: 1 }}>
 
-        {/* Label */}
-        <motion.p
-          initial={{ opacity: 0, x: -30 }}
-          whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-          style={{
-            fontSize: '0.75rem',
-            letterSpacing: '0.2em',
-            textTransform: 'uppercase',
-            color: '#00d4ff',
-            marginBottom: '1rem',
-            fontWeight: 500,
-          }}
-        >
-          What I Do
-        </motion.p>
-
-        {/* Heading */}
-        <div style={{ overflow: 'hidden', marginBottom: '1rem' }}>
-          <motion.h2
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1], delay: 0.08 }}
-            style={{
-              fontFamily: "'Space Grotesk', sans-serif",
-              fontSize: 'clamp(2rem, 4vw, 3rem)',
-              fontWeight: 700,
-              letterSpacing: '-0.02em',
-              lineHeight: 1.1,
-              color: '#ffffff',
-            }}
-          >
-            Building digital experiences
-            <br />
-            <span style={{ color: '#38b6ff' }}>that matter</span>
-          </motion.h2>
-        </div>
-
-        {/* Subtext */}
-        <motion.p
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.5 }}
-          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.18 }}
-          style={{
-            fontSize: '1rem',
-            color: '#c8d3e0',
-            maxWidth: 520,
-            lineHeight: 1.7,
-            marginBottom: '3.5rem',
-          }}
+        <SectionHeader
+          eyebrow="What I Do"
+          title={<>Building digital experiences<br /><span style={{ color: '#38b6ff' }}>that matter</span></>}
         >
           I'm a full stack developer who cares about the craft —
           clean code, thoughtful UX, and products that are actually a pleasure to use.
-        </motion.p>
+        </SectionHeader>
 
-        {/* Cards */}
         <div style={{ display: 'flex', gap: '1.25rem', flexWrap: 'wrap' }}>
           {cards.map((card, i) => (
             <TiltCard key={card.title} card={card} index={i} />
