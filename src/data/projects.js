@@ -19,7 +19,26 @@ export const projects = [
     preview: '/gallery-pos.webp',
     description: 'A gallery point-of-sale system with inventory management, sales tracking, and staff PIN authentication.',
     stack: ['React', 'TypeScript', 'Zustand', 'React Router', 'Tailwind CSS v4', 'Vite'],
-    status: 'In Progress',
+    status: 'Shipped',
   },
-
+  {
+    id: '03',
+    title: 'Arduify',
+    category: 'Mobile App',
+    year: '2026',
+    accent: '#00c8ce',
+    description: 'Turns a pile of Arduino parts into a project. Snap a photo and Claude\'s vision model identifies the components, suggests builds that fit what you have, then generates wiring steps and ready-to-upload Arduino code — with a built-in chatbot for questions along the way. A Supabase edge function caches generated builds in a shared library and rate-limits AI calls.',
+    stack: ['React Native', 'Expo', 'TypeScript', 'Claude API', 'Supabase Edge Functions'],
+    status: 'Ongoing',
+  },
+  {
+    id: '04',
+    title: 'FORGE',
+    category: 'Android App',
+    year: '2026',
+    accent: '#ff6b2c',
+    description: 'An Android workout tracker. Log workouts and routines, track personal records, and check a recovery map that colors each muscle group by when it was last trained and suggests what to train today. Monthly challenges, streak badges and timed no-equipment home workouts keep you going. Several people can use one phone, each with their own data in SQLite and PBKDF2-hashed passwords.',
+    stack: ['Kotlin', 'Android SDK', 'XML Views', 'Material 3', 'SQLite'],
+    status: 'Ongoing',
+  },
 ]

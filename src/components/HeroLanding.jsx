@@ -3,7 +3,7 @@ import { projects } from '../data/projects'
 
 const stats = [
   { value: '1+', label: 'Years Full-Stack\nDevelopment' },
-  { value: String(projects.length), label: 'Projects\nShipped' },
+  { value: String(projects.length), label: 'Projects\nBuilt' },
 ]
 
 export default function HeroLanding() {

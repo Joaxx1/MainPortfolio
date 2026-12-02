@@ -79,9 +79,22 @@ Galerie Jose  |  Full Stack  |  2026
   management.
   Stack: React, CSS, Node.js, Supabase
 
-POS System  |  Full Stack  |  2026  |  In Progress
+POS System  |  Full Stack  |  2026
   A gallery point-of-sale system with inventory management, sales tracking,
   and staff PIN authentication.
   Stack: React, TypeScript, Zustand, React Router, Tailwind CSS v4, Vite
+
+Arduify  |  Mobile App  |  2026  |  Ongoing
+  Mobile app that scans Arduino parts with the camera, identifies them with
+  Claude's vision model, and suggests projects with wiring steps and
+  ready-to-upload code. Supabase edge functions cache generated builds and
+  rate-limit AI calls.
+  Stack: React Native, Expo, TypeScript, Claude API, Supabase Edge Functions
+
+FORGE  |  Android App  |  2026  |  Ongoing
+  Android workout tracker with routines, personal records, a muscle recovery
+  map, challenges and badges, and timed home workouts. Multi-user accounts
+  stored on the phone in SQLite with PBKDF2-hashed passwords.
+  Stack: Kotlin, Android SDK, XML Views, Material 3, SQLite
 
 ================================================================================
